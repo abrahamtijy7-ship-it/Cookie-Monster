@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "Cookie Guardian - Privacy Protector",
+  "version": "1.0.0",
+  "description": "Take control of your cookies. Delete, block, and manage cookies to protect your privacy.",
+  "permissions": [
+    "cookies",
+    "storage",
+    "activeTab",
+    "browsingData",
+    "notifications",
+    "tabs",
+    "alarms",
+    "contextMenus"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "options.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+C"
+      },
+      "description": "Open Cookie Guardian popup"
+    },
+    "delete-all-cookies": {
+      "suggested_key": {
+        "default": "Alt+Shift+D"
+      },
+      "description": "Delete all cookies for current site"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

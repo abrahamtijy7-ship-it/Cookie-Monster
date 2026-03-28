@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2A5C82"/>
+      <stop offset="100%" style="stop-color:#4A90E2"/>
+    </linearGradient>
+    <linearGradient id="glowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#50E3C2;stop-opacity:0.6"/>
+      <stop offset="100%" style="stop-color:#4A90E2;stop-opacity:0.3"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer glow -->
+  <path d="M64 8 L112 28 V62 C112 90 64 120 64 120 C64 120 16 90 16 62 V28 Z" fill="url(#glowGrad)" opacity="0.4"/>
+  <!-- Shield body -->
+  <path d="M64 14 L106 32 V60 C106 85 64 112 64 112 C64 112 22 85 22 60 V32 Z" fill="url(#shieldGrad)"/>
+  <!-- Shield highlight -->
+  <path d="M64 14 L106 32 V42 C80 36 64 38 64 38 C64 38 48 36 22 42 V32 Z" fill="white" opacity="0.15"/>
+  <!-- Cookie circle -->
+  <circle cx="64" cy="68" r="24" fill="#F5A623"/>
+  <!-- Cookie shadow -->
+  <circle cx="64" cy="68" r="24" fill="#E8941E" opacity="0.3"/>
+  <!-- Cookie chips -->
+  <circle cx="56" cy="60" r="3.5" fill="#8B5E3C"/>
+  <circle cx="72" cy="62" r="3" fill="#8B5E3C"/>
+  <circle cx="60" cy="74" r="3.2" fill="#8B5E3C"/>
+  <circle cx="70" cy="78" r="2.5" fill="#8B5E3C"/>
+  <circle cx="52" cy="70" r="2.8" fill="#8B5E3C"/>
+  <!-- Cookie dents -->
+  <circle cx="64" cy="56" r="2" fill="#E8941E" opacity="0.5"/>
+  <circle cx="76" cy="72" r="1.8" fill="#E8941E" opacity="0.5"/>
+  <!-- Checkmark on shield top -->
+  <polyline points="52,40 60,48 78,30" fill="none" stroke="#50E3C2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

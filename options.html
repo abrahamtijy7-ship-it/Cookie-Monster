@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie Guardian - Settings</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="options-container">
+
+        <!-- ─── Header ──────────────────────────────────────────── -->
+        <div class="options-header">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--brand-primary)" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            <div>
+                <h1>Cookie Guardian Settings</h1>
+                <p>Configure auto-cleanup, whitelists, and privacy preferences</p>
+            </div>
+        </div>
+
+        <!-- ─── Auto-Cleanup ────────────────────────────────────── -->
+        <div class="settings-section">
+            <h2>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                </svg>
+                Auto-Cleanup
+            </h2>
+
+            <div class="setting-row">
+                <div class="setting-info">
+                    <div class="setting-label">Delete cookies on browser close</div>
+                    <div class="setting-description">Remove all non-whitelisted cookies when the browser starts up</div>
+                </div>
+                <label class="toggle">
+                    <input type="checkbox" id="autoDeleteOnClose">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-info">
+                    <div class="setting-label">Auto-delete third-party cookies</div>
+                    <div class="setting-description">Immediately remove third-party cookies when a page loads</div>
+                </div>
+                <label class="toggle">
+                    <input type="checkbox" id="autoDeleteThirdParty">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-info">
+                    <div class="setting-label">Delete old cookies automatically</div>
+                    <div class="setting-description">Periodically remove cookies older than the threshold below</div>
+                </div>
+                <label class="toggle">
+                    <input type="checkbox" id="autoDeleteOldCookies">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-info">
+                    <div class="setting-label">Old cookie threshold</div>
+                    <div class="setting-description">Delete cookies that expire beyond this period</div>
+                </div>
+                <select class="setting-select" id="oldCookieThreshold">
+                    <option value="1">1 day</option>
+                    <option value="7">7 days</option>
+                    <option value="30" selected>30 days</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- ─── Appearance ──────────────────────────────────────── -->
+        <div class="settings-section">
+            <h2>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+                Appearance
+            </h2>
+
+            <div class="setting-row">
+                <div class="setting-info">
+                    <div class="setting-label">Theme</div>
+                    <div class="setting-description">Choose between light, dark, or system preference</div>
+                </div>
+                <select class="setting-select" id="themeSelect">
+                    <option value="system">System</option>
+                    <option value="light">Light</option>
+                    <option value="dark">Dark</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- ─── Whitelist ───────────────────────────────────────── -->
+        <div class="settings-section">
+            <h2>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+                Whitelist
+                <span style="font-size:12px; font-weight:400; color:var(--text-tertiary); margin-left:4px;">(cookies
+                    preserved)</span>
+            </h2>
+
+            <div class="domain-list-container">
+                <div class="domain-input-row">
+                    <input type="text" class="domain-input" id="whitelistInput" placeholder="e.g. google.com">
+                    <button class="add-domain-btn" id="addWhitelistBtn">Add</button>
+                </div>
+                <ul class="domain-list" id="whitelistDomains"></ul>
+            </div>
+        </div>
+
+        <!-- ─── Blacklist ───────────────────────────────────────── -->
+        <div class="settings-section">
+            <h2>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="15" y1="9" x2="9" y2="15" />
+                    <line x1="9" y1="9" x2="15" y2="15" />
+                </svg>
+                Blacklist
+                <span style="font-size:12px; font-weight:400; color:var(--text-tertiary); margin-left:4px;">(cookies
+                    auto-deleted on tab close)</span>
+            </h2>
+
+            <div class="domain-list-container">
+                <div class="domain-input-row">
+                    <input type="text" class="domain-input" id="blacklistInput" placeholder="e.g. tracker.com">
+                    <button class="add-domain-btn" id="addBlacklistBtn">Add</button>
+                </div>
+                <ul class="domain-list" id="blacklistDomains"></ul>
+            </div>
+        </div>
+
+        <!-- ─── Data Management ─────────────────────────────────── -->
+        <div class="settings-section">
+            <h2>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="8" rx="2" ry="2" />
+                    <rect x="2" y="14" width="20" height="8" rx="2" ry="2" />
+                    <line x1="6" y1="6" x2="6.01" y2="6" />
+                    <line x1="6" y1="18" x2="6.01" y2="18" />
+                </svg>
+                Data Management
+            </h2>
+
+            <div class="control-buttons">
+                <button class="control-btn" id="exportSettingsBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="7 10 12 15 17 10" />
+                        <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    Export Settings
+                </button>
+                <button class="control-btn" id="importSettingsBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="17 8 12 3 7 8" />
+                        <line x1="12" y1="3" x2="12" y2="15" />
+                    </svg>
+                    Import Settings
+                </button>
+                <button class="control-btn danger" id="resetAllBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <polyline points="3 6 5 6 21 6" />
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                    </svg>
+                    Reset All Data
+                </button>
+            </div>
+
+            <input type="file" id="importFileInput" accept=".json" style="display:none">
+            <div class="status-message" id="statusMessage"></div>
+        </div>
+
+        <!-- ─── Statistics ──────────────────────────────────────── -->
+        <div class="settings-section">
+            <h2>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <line x1="18" y1="20" x2="18" y2="10" />
+                    <line x1="12" y1="20" x2="12" y2="4" />
+                    <line x1="6" y1="20" x2="6" y2="14" />
+                </svg>
+                Statistics
+            </h2>
+            <div class="stats-bar"
+                style="border:1px solid var(--border-color); border-radius:var(--radius-md); overflow:hidden;">
+                <div class="stat-item">
+                    <div class="stat-value" id="statDeleted">0</div>
+                    <div class="stat-label">Deleted</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="statTrackers">0</div>
+                    <div class="stat-label">Trackers</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="statSaved">0 B</div>
+                    <div class="stat-label">Saved</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ─── About ───────────────────────────────────────────── -->
+        <div class="settings-section">
+            <div class="about-card">
+                <h2>🛡️ Cookie Guardian</h2>
+                <div class="version">Version 1.0.0</div>
+                <div class="about-desc">
+                    Take control of your cookies and protect your privacy.
+                    Cookie Guardian scans, analyzes, and manages cookies so you don't have to.
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="utils.js"></script>
+    <script src="options.js"></script>
+</body>
+
+</html>

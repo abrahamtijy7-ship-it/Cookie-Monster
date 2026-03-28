@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
+  <!-- Simplified favicon: shield + cookie at 16px -->
+  <path d="M8 1 L14 3.5 V7.5 C14 11.2 8 15 8 15 C8 15 2 11.2 2 7.5 V3.5 Z" fill="#2A5C82"/>
+  <circle cx="8" cy="8.5" r="3.5" fill="#F5A623"/>
+  <circle cx="7" cy="7.5" r="0.8" fill="#8B5E3C"/>
+  <circle cx="9.5" cy="8" r="0.7" fill="#8B5E3C"/>
+  <circle cx="7.5" cy="10" r="0.7" fill="#8B5E3C"/>
+</svg>

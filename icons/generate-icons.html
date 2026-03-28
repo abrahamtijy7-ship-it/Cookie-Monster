@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Icon Generator</title>
+</head>
+
+<body>
+    <h2>Cookie Guardian - Icon Generator</h2>
+    <p>Click each button to download the PNG icon at that size.</p>
+    <canvas id="canvas" style="border:1px solid #ccc;"></canvas>
+    <br><br>
+    <button onclick="generateIcon(16)">Download 16x16</button>
+    <button onclick="generateIcon(48)">Download 48x48</button>
+    <button onclick="generateIcon(128)">Download 128x128</button>
+    <button onclick="generateAll()">Download All</button>
+
+    <script>
+        function drawIcon(ctx, size) {
+            const s = size / 128; // scale factor
+            ctx.clearRect(0, 0, size, size);
+
+            // Shield gradient
+            const grad = ctx.createLinearGradient(0, 0, size, size);
+            grad.addColorStop(0, '#2A5C82');
+            grad.addColorStop(1, '#4A90E2');
+
+            // Draw shield path
+            ctx.beginPath();
+            ctx.moveTo(64 * s, 14 * s);
+            ctx.lineTo(106 * s, 32 * s);
+            ctx.lineTo(106 * s, 60 * s);
+            ctx.quadraticCurveTo(106 * s, 90 * s, 64 * s, 112 * s);
+            ctx.quadraticCurveTo(22 * s, 90 * s, 22 * s, 60 * s);
+            ctx.lineTo(22 * s, 32 * s);
+            ctx.closePath();
+            ctx.fillStyle = grad;
+            ctx.fill();
+
+            // Shield highlight
+            ctx.beginPath();
+            ctx.moveTo(64 * s, 14 * s);
+            ctx.lineTo(106 * s, 32 * s);
+            ctx.lineTo(106 * s, 42 * s);
+            ctx.quadraticCurveTo(80 * s, 36 * s, 64 * s, 38 * s);
+            ctx.quadraticCurveTo(48 * s, 36 * s, 22 * s, 42 * s);
+            ctx.lineTo(22 * s, 32 * s);
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(255,255,255,0.15)';
+            ctx.fill();
+
+            // Cookie body
+            ctx.beginPath();
+            ctx.arc(64 * s, 68 * s, 24 * s, 0, Math.PI * 2);
+            ctx.fillStyle = '#F5A623';
+            ctx.fill();
+
+            // Cookie chips
+            const chips = [
+                { x: 56, y: 60, r: 3.5 },
+                { x: 72, y: 62, r: 3 },
+                { x: 60, y: 74, r: 3.2 },
+                { x: 70, y: 78, r: 2.5 },
+                { x: 52, y: 70, r: 2.8 }
+            ];
+            ctx.fillStyle = '#8B5E3C';
+            chips.forEach(c => {
+                ctx.beginPath();
+                ctx.arc(c.x * s, c.y * s, c.r * s, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // Checkmark
+            ctx.beginPath();
+            ctx.moveTo(52 * s, 40 * s);
+            ctx.lineTo(60 * s, 48 * s);
+            ctx.lineTo(78 * s, 30 * s);
+            ctx.strokeStyle = '#50E3C2';
+            ctx.lineWidth = 4 * s;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.stroke();
+        }
+
+        function generateIcon(size) {
+            const canvas = document.getElementById('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            drawIcon(ctx, size);
+
+            const link = document.createElement('a');
+            link.download = `icon${size}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        function generateAll() {
+            [16, 48, 128].forEach((size, i) => {
+                setTimeout(() => generateIcon(size), i * 300);
+            });
+        }
+
+        // Draw preview
+        window.onload = () => {
+            const canvas = document.getElementById('canvas');
+            canvas.width = 128;
+            canvas.height = 128;
+            drawIcon(canvas.getContext('2d'), 128);
+        };
+    </script>
+</body>
+
+</html>
